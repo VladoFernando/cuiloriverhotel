@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Cuílo River - O requinte e a hospitalidade no Uíge</title>
+    
+    <!-- Google Fonts para Tipografia Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variáveis de Cores (Baseadas no Logótipo) */
+        :root {
+            --primary: #851C24;       /* Vermelho Bordô / Vinho */
+            --secondary: #82756A;     /* Taupe / Castanho-Cinza Quente */
+            --bg-color: #FAF8F5;      /* Off-White / Bege Areia Suave */
+            --text-dark: #2C2724;     /* Preto Suave para ótima leitura */
+            --white: #FFFFFF;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #6d151c;
+            border-color: #6d151c;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Header / Navegação */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(44, 39, 36, 0.6), rgba(44, 39, 36, 0.6)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* Barra de Reserva Rápida */
+        .booking-bar {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 1000px;
+            margin: -50px auto 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        /* Secções Gerais */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--secondary);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Secção Sobre Nós */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Secção Quartos */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background-color: var(--white);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .room-card:hover .room-img img {
+            transform: scale(1.05);
+        }
+
+        .room-info {
+            padding: 25px;
+        }
+
+        .room-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .room-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+        }
+
+        .room-features i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .room-price-book {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Secção Gastronomia & Turismo */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--white);
+        }
+
+        .split-content {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-image {
+            background-size: cover;
+            background-position: center;
+            min-height: 400px;
+        }
+
+        /* Depoimentos */
+        .testimonials {
+            background-color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            padding: 30px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .client-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Rodapé / Contactos */
+        footer {
+            background-color: #241E1C;
+            color: var(--white);
+            padding: 60px 0 20px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-col i {
+            color: var(--primary);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #3d3532;
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .about-grid, .split-section {
+                grid-template-columns: 1fr;
+            }
+            .split-content {
+                padding: 40px 20px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .booking-bar {
+                margin: 20px 20px 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Em produção adicionaria menu hamburguer */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Menu de Navegação -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-hotel"></i> Cuílo <span>River</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">O Hotel</a></li>
+                <li><a href="#quartos">Quartos</a></li>
+                <li><a href="#gastronomia">Experiência</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+                <li><a href="#contactos" class="btn btn-primary" style="padding: 8px 20px; color: white;">Reservar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>O requinte do descanso e a alma do Uíge num só lugar.</h1>
+            <p>Desfrute da hospitalidade acolhedora do Hotel Cuílo River. Quartos confortáveis, gastronomia autêntica e a conveniência de estar no centro da cidade.</p>
+            <a href="#quartos" class="btn btn-primary">Ver Nossos Quartos</a>
+        </div>
+    </section>
+
+    <!-- Barra de Reserva Rápida -->
+    <div class="booking-bar">
+        <form class="booking-form" onsubmit="enviarWhatsAppReserva(event)">
+            <div class="form-group">
+                <label for="checkin">Entrada</label>
+                <input type="date" id="checkin" required>
+            </div>
+            <div class="form-group">
+                <label for="checkout">Saída</label>
+                <input type="date" id="checkout" required>
+            </div>
+            <div class="form-group">
+                <label for="quarto">Tipo de Quarto</label>
+                <select id="quarto">
+                    <option value="Quarto Single">Quarto Single</option>
+                    <option value="Quarto Duplo">Quarto Duplo / Casados</option>
+                    <option value="Suíte Executiva">Suíte Executiva</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Reservar via WhatsApp</button>
+        </form>
+    </div>
+
+    <!-- Secção Sobre Nós / O Hotel -->
+    <section id="sobre" class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4db85b?auto=format&fit=crop&q=80&w=800" alt="Interior do Hotel Cuílo" style="border-radius: 6px; box-shadow: var(--shadow);">
+                </div>
+                <div class="about-text">
+                    <h3>Inspirado pela serenidade do Rio Cuílo</h3>
+                    <p>O Hotel Cuílo River une o charme da hospitalidade uigense com padrões modernos de conforto. Localizado na tradicional Rua do Comércio, somos o ponto de encontro perfeito tanto para executivos em viagens de negócios quanto para visitantes que procuram explorar a beleza natural do Uíge.</p>
+                    <p>Aqui, cada hóspede é recebido com a atenção que merece, num ambiente sofisticado, seguro e com todas as conveniências modernas à disposição.</p>
+                    <a href="#inicio" class="btn btn-secondary">Explorar Galeria</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Quartos -->
+    <section id="quartos" class="section" style="background-color: var(--white);">
+        <div class="container">
+            <div class="section-title">
+                <p>Acomodações</p>
+                <h2>Espaços desenhados para o seu bem-estar</h2>
+            </div>
+            <div class="rooms-grid">
+                
+                <!-- Quarto Single -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1611891405120-4493a3e89758?auto=format&fit=crop&q=80&w=500" alt="Quarto Single">
+                    </div>
+                    <div class="room-info">
+                        <h3>Quarto Single Standard</h3>
+                        <p style="margin-bottom: 15px; font-size: 0.9rem; color: #666;">A opção ideal para profissionais de negócios que procuram conforto, privacidade e funcionalidade.</p>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+                            <span><i class="fa-solid fa-snowflake"></i> AC</span>
+                            <span><i class="fa-solid fa-tv"></i> TV</span>
+                        </div>
+                        <div class="room-price-book">
+                            <span class="price">Consulte Preços</span>
+                            <a href="https://wa.me/244900000000?text=Olá,%20gostaria%20de%20saber%20a%20disponibilidade%20para%20o%20Quarto%20Single." class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.85rem;">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quarto Duplo -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=500" alt="Quarto Duplo">
+                    </div>
+                    <div class="room-info">
+                        <h3>Quarto Duplo / Casados</h3>
+                        <p style="margin-bottom: 15px; font-size: 0.9rem; color: #666;">Amplo, decorado com tons quentes e com cama de casal premium para proporcionar noites relaxantes.</p>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-wifi"></i> Wi-Fi</span>
+                            <span><i class="fa-solid fa-snowflake"></i> AC</span>
+                            <span><i class="fa-solid fa-wine-glass"></i> Minibar</span>
+                        </div>
+                        <div class="room-price-book">
+                            <span class="price">Consulte Preços</span>
+                            <a href="https://wa.me/244900000000?text=Olá,%20gostaria%20de%20saber%20a%20disponibilidade%20para%20o%20Quarto%20Duplo." class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.85rem;">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suíte Executiva -->
+                <div class="room-card">
+                    <div class="room-img">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=500" alt="Suíte Executiva">
+                    </div>
+                    <div class="room-info">
+                        <h3>Suíte Executiva</h3>
+                        <p style="margin-bottom: 15px; font-size: 0.9rem; color: #666;">A nossa melhor experiência. Sala de estar privada, banheira e serviços adicionais personalizados.</p>
+                        <div class="room-features">
+                            <span><i class="fa-solid fa-wifi"></i> Premium</span>
+                            <span><i class="fa-solid fa-couch"></i> Sala</span>
+                            <span><i class="fa-solid fa-bath"></i> Banheira</span>
+                        </div>
+                        <div class="room-price-book">
+                            <span class="price">Consulte Preços</span>
+                            <a href="https://wa.me/244900000000?text=Olá,%20gostaria%20de%20saber%20a%20disponibilidade%20para%20a%20Suíte%20Executiva." class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.85rem;">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Split 1: Restaurante -->
+    <section id="gastronomia" class="split-section">
+        <div class="split-content">
+            <p style="color: var(--secondary); letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 10px;">Restaurante Cuílo</p>
+            <h2 style="font-size: 2.2rem; color: var(--primary); margin-bottom: 20px;">Sabores tradicionais com um toque contemporâneo</h2>
+            <p style="color: #555; margin-bottom: 25px;">Delicie-se no nosso restaurante com buffets ricos da culinária local e uma ementa à la carte cuidadosamente pensada por cozinheiros dedicados. Seja para um almoço de negócios ou um jantar tranquilo de domingo, oferecemos a melhor gastronomia do Uíge num ambiente climatizado.</p>
+            <div>
+                <a href="#contactos" class="btn btn-primary">Reservar Mesa</a>
+            </div>
+        </div>
+        <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800');"></div>
+    </section>
+
+    <!-- Secção Split 2: Turismo no Uíge -->
+    <section class="split-section" style="background-color: var(--bg-color);">
+        <div class="split-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800');"></div> <!-- Substituir por imagem das Grutas ou natureza de Uíge -->
+        <div class="split-content">
+            <p style="color: var(--secondary); letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 10px;">Turismo & Região</p>
+            <h2 style="font-size: 2.2rem; color: var(--primary); margin-bottom: 20px;">O ponto de partida perfeito para explorar o Uíge</h2>
+            <p style="color: #555; margin-bottom: 25px;">Conheça maravilhas naturais próximas, como as Grutas de Nzenzo, as Quedas de Camulungo ou desfrute da calmaria do Rio Cuílo. Oferecemos pacotes com transporte guiado e almoços para grupos, proporcionando o equilíbrio ideal entre aventura e descanso.</p>
+            <div>
+                <a href="#contactos" class="btn btn-secondary">Saber Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção Depoimentos -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <p>Opiniões</p>
+                <h2>A opinião de quem já nos escolheu</h2>
+            </div>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Excelente acolhimento. Estive em negócios no Uíge e o hotel garantiu a internet rápida que eu precisava, além de um pequeno-almoço delicioso. Voltarei de certeza!"</p>
+                    <span class="client-name">- Francisco Neto (Luanda)</span>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Ficámos na Suíte Executiva e adorámos o conforto da cama. O pessoal da receção é muito atencioso e o restaurante tem uma mufete maravilhosa."</p>
+                    <span class="client-name">- Helena & Carlos (Cabinda)</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="contactos">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col">
+                    <h4>Hotel Cuílo River</h4>
+                    <p>O seu refúgio de conforto e segurança na província do Uíge, com as cores da hospitalidade nacional.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="font-size: 1.2rem; margin-right: 15px; color: var(--secondary);"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" style="font-size: 1.2rem; color: var(--secondary);"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-phone"></i> +244 9XX XXX XXX</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@hotelcuiloriver.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Rua do Comércio, Cidade do Uíge, Angola</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">O Hotel</a></li>
+                        <li><a href="#quartos">Quartos</a></li>
+                        <li><a href="#gastronomia">Experiência Gastronómica</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hotel Cuílo River. Todos os direitos reservados. Desenvolvido para o mercado hoteleiro do Uíge.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/244900000000?text=Olá,%20gostaria%20de%20obter%20informações%20sobre%20quartos%20no%20Hotel%20Cuílo%20River." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Lógica Simples em JavaScript para Envio de Reserva via WhatsApp -->
+    <script>
+        function enviarWhatsAppReserva(event) {
+            event.preventDefault();
+            
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const quarto = document.getElementById('quarto').value;
+            
+            if(!checkin || !checkout) {
+                alert('Por favor, preencha as datas de entrada e saída.');
+                return;
+            }
+
+            // Converter datas para formato de leitura simples
+            const formatarData = (dataStr) => {
+                const partes = dataStr.split('-');
+                return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            };
+
+            const checkinFormatado = formatarData(checkin);
+            const checkoutFormatado = formatarData(checkout);
+
+            // Mensagem que será enviada
+            const mensagem = `Olá, gostaria de solicitar uma pré-reserva no Hotel Cuílo River:%0A%0A` +
+                             `🏨 *Quarto:* ${quarto}%0A` +
+                             `📅 *Data de Entrada:* ${checkinFormatado}%0A` +
+                             `📅 *Data de Saída:* ${checkoutFormatado}`;
+
+            // Número fictício do WhatsApp do hotel (deve ser alterado para o real)
+            const numeroWhatsApp = "244900000000"; 
+            
+            // Redireciona o utilizador diretamente para o WhatsApp
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${mensagem}`, '_blank');
+        }
+    </script>
+</body>
+</html>
